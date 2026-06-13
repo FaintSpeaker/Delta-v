@@ -21,6 +21,7 @@ using Robust.Shared.Utility;
 using Robust.Shared;
 using YamlDotNet.RepresentationModel;
 using Content.Shared._CD.Records; // CD - Character Records
+using Content.Shared._DV.Preferences; // DeltaV - Add Profile Faction
 using Content.Shared._DV.Traits; // DeltaV - Traits rework
 using Content.Shared._DV.Species; // DeltaV - Species hiding
 
@@ -159,8 +160,10 @@ namespace Content.Shared.Preferences
             Dictionary<string, RoleLoadout> loadouts,
             // Begin CD - Character Records
             float height,
-            PlayerProvidedCharacterRecords? cdCharacterRecords
+            PlayerProvidedCharacterRecords? cdCharacterRecords,
             // End CD - Character Records
+            CharacterProfileFaction faction, // DeltaV - Add Profile Faction
+            bool enabled // DeltaV - Allow profile toggling
         )
         {
             Name = name;
@@ -180,6 +183,8 @@ namespace Content.Shared.Preferences
             Height = height; // This is the user-set scale on the profile editor. Not actual height measurements.
             CDCharacterRecords = cdCharacterRecords;
             // End CD - Character Records
+            Faction = faction; // DeltaV - Add Profile Faction
+            Enabled = enabled; // DeltaV - Allow profile toggling
 
             var hasHighPrority = false;
             foreach (var (key, value) in _jobPriorities)
@@ -212,7 +217,9 @@ namespace Content.Shared.Preferences
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
                 new Dictionary<string, RoleLoadout>(other.Loadouts),
                 other.Height, // CD - Character Records
-                other.CDCharacterRecords) // CD - Character Records
+                other.CDCharacterRecords, // CD - Character Records
+                other.Faction, // DeltaV - Add Profile Faction
+                other.Enabled) // DeltaV - Allow profile toggling
         {
         }
 
@@ -523,6 +530,8 @@ namespace Content.Shared.Preferences
             if (Height != other.Height) return false; // CD
             if (CDCharacterRecords != null && other.CDCharacterRecords != null && // CD
                !CDCharacterRecords.MemberwiseEquals(other.CDCharacterRecords)) return false; // CD
+            if (Faction != other.Faction) return false; // DeltaV - Add profile faction
+            if (Enabled != other.Enabled) return false; // DeltaV - Allow profile toggling
             return Appearance.Equals(other.Appearance);
         }
 

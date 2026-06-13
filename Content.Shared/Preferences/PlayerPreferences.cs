@@ -1,5 +1,7 @@
+using System.Linq; // DeltaV
 using Content.Shared._DV.Species; // DeltaV - Hidden species
 using Content.Shared.Construction.Prototypes;
+using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
@@ -12,16 +14,23 @@ namespace Content.Shared.Preferences
     /// </summary>
     [Serializable]
     [NetSerializable]
-    public sealed class PlayerPreferences
+    public sealed partial class PlayerPreferences // DeltaV - Partial class.
     {
         private Dictionary<int, HumanoidCharacterProfile> _characters;
 
-        public PlayerPreferences(IEnumerable<KeyValuePair<int, HumanoidCharacterProfile>> characters, int selectedCharacterIndex, Color adminOOCColor, List<ProtoId<ConstructionPrototype>> constructionFavorites)
+        public PlayerPreferences(IEnumerable<KeyValuePair<int, HumanoidCharacterProfile>> characters, int selectedCharacterIndex, Color adminOOCColor, List<ProtoId<ConstructionPrototype>> constructionFavorites,
+            IEnumerable<KeyValuePair<ProtoId<JobPrototype>, JobPriority>> jobPriorities, // DeltaV - Antag Profiles & Multi-Character Ready
+            IEnumerable<ProtoId<AntagPrototype>> antags) // DeltaV - Antag Profiles & Multi-Character Ready
         {
             _characters = new Dictionary<int, HumanoidCharacterProfile>(characters);
             SelectedCharacterIndex = selectedCharacterIndex;
             AdminOOCColor = adminOOCColor;
             ConstructionFavorites = constructionFavorites;
+
+            // DeltaV Begin Changes - Antag Profiles & Multi-Character Ready
+            JobPriorities = new(jobPriorities);
+            Antags = new(antags);
+            // DeltaV End Changes - Antag Profiles & Multi-Character Ready
         }
 
         /// <summary>

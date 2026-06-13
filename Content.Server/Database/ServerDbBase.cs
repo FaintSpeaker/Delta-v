@@ -21,6 +21,7 @@ using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Utility;
 using Content.Server._CD.Records; // CD - Character Records
 using Content.Shared._CD.Records; // CD - Character Records
+using Content.Shared._DV.Preferences; // DeltaV - Add Profile Faction
 using Content.Shared._DV.Tips; // DV - Tips
 using Content.Shared._DV.Traits; // DV - Traits
 
@@ -56,6 +57,10 @@ namespace Content.Server.Database
                     .ThenInclude(h => h.CDProfile)
                     .ThenInclude(cd => cd != null ? cd.CharacterRecordEntries : null)
                 // End CD - Character Records
+                // DeltaV - Begin Additions (Preferences-scoped Job Priorities and Antag Selection)
+                .Include(p => p.Jobs)
+                .Include(p => p.Antags)
+                // DeltaV - End Additions (Preferences-scoped Job Priorities and Antag Selection)
                 .Include(p => p.Profiles)
                     .ThenInclude(h => h.Loadouts)
                     .ThenInclude(l => l.Groups)
@@ -208,6 +213,56 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
+        // DeltaV - Begin Additions (Add Db methods to save Preference Scoped Job Priorities)
+        /// <summary>
+        ///     Save the specified Job Prototype IDs and priorities as <see cref="DVModel.PlayerJob"/> entities in the user's <see cref="Preference"/> entity.
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="jobPriorities"></param>
+        public async Task SavePreferredJobPrioritiesAsync(NetUserId userId, Dictionary<ProtoId<JobPrototype>, JobPriority> jobPriorities)
+        {
+            await using var db = await GetDb();
+            var prefs = await db.DbContext.Preference.SingleAsync(p => p.UserId == userId.UserId);
+
+            prefs.Jobs.Clear();
+
+            prefs.Jobs.AddRange(
+                jobPriorities
+                    .Where(kvp => kvp.Value != JobPriority.Never)
+                    .Select(kvp => new DVModel.PlayerJob
+                    {
+                        JobName = kvp.Key,
+                        Priority = (DbJobPriority) kvp.Value
+                    }));
+
+            await db.DbContext.SaveChangesAsync();
+        }
+        // DeltaV - End Additions (Add Db methods to save Preference Scoped Job Priorities)
+
+        // DeltaV - Begin Additions (Add Db methods to save Preference Scoped Antags)
+        /// <summary>
+        ///     Save the specified Antag Prototype IDs as <see cref="DVModel.PlayerAntag"/> entities in the user's <see cref="Preference"/> entity.
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="antags"></param>
+        public async Task SavePreferredEnabledAntagsAsync(NetUserId userId, IEnumerable<ProtoId<AntagPrototype>> antags)
+        {
+            await using var db = await GetDb();
+            var prefs = await db.DbContext.Preference.SingleAsync(p => p.UserId == userId.UserId);
+
+            prefs.Antags.Clear();
+
+            prefs.Antags.AddRange(
+                antags
+                    .Select(antag => new DVModel.PlayerAntag
+                    {
+                        AntagName = antag
+                    }));
+
+            await db.DbContext.SaveChangesAsync();
+        }
+        // DeltaV - End Additions (Add Db methods to save Preference Scoped Antags)
+
         private static async Task SetSelectedCharacterSlotAsync(NetUserId userId, int newSlot, ServerDbContext db)
         {
             var prefs = await db.Preference.SingleAsync(p => p.UserId == userId.UserId);
@@ -249,6 +304,8 @@ namespace Content.Server.Database
             profile.FacialHairColor = (facialHairMarking?.MarkingColors[0] ?? Color.Black).ToHex();
 
             profile.Slot = slot;
+            profile.Faction = (DVModel.DbCharacterProfileFaction) humanoid.Faction; // DeltaV - Add Profile Faction
+            profile.Enabled = humanoid.Enabled; // DeltaV - Allow profile toggling.
             profile.PreferenceUnavailable = (DbPreferenceUnavailableMode) humanoid.PreferenceUnavailable;
 
             profile.Jobs.Clear();

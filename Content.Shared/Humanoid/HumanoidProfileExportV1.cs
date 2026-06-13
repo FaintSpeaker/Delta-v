@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared._CD.Records;
+using Content.Shared._DV.Preferences; // DeltaV - Add Profile Faction
 using Content.Shared._DV.Traits;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -91,7 +92,9 @@ public sealed partial class HumanoidCharacterProfileV1
 
     public HumanoidCharacterProfile ToV2()
     {
-        return new(Name, FlavorText, Species, Age, Sex, Gender, Appearance.ToV2(Species), SpawnPriority, JobPriorities, PreferenceUnavailable, AntagPreferences, TraitPreferences, Loadouts, Height, PlayerProvidedCharacterRecords);
+        return new(Name, FlavorText, Species, Age, Sex, Gender, Appearance.ToV2(Species), SpawnPriority, JobPriorities, PreferenceUnavailable, AntagPreferences, TraitPreferences, Loadouts, Height, PlayerProvidedCharacterRecords,
+            CharacterProfileFaction.Crew, // DeltaV - Add Profile Faction
+            true); // DeltaV - Allow profile toggling
     }
 }
 

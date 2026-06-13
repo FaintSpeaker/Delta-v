@@ -78,9 +78,14 @@ public sealed partial class ProfilePreviewSpriteView
     /// </summary>
     private JobPrototype GetPreferredJob(HumanoidCharacterProfile profile)
     {
-        var highPriorityJob = profile.JobPriorities.FirstOrDefault(p => p.Value == JobPriority.High).Key;
+        // DeltaV - Begin Changes - Antag Profiles & Multi-Character Ready
+        var jobPriorities = IoCManager.Resolve<IClientPreferencesManager>().Preferences?.JobPriorities;
+
+        profile.TryFindPreferredJob(jobPriorities, out var highPriorityJob);
+        // DeltaV - End Changes
+
         // ReSharper disable once NullCoalescingConditionIsAlwaysNotNullAccordingToAPIContract (what is resharper smoking?)
-        return _prototypeManager.Index<JobPrototype>(highPriorityJob.Id ?? SharedGameTicker.FallbackOverflowJob);
+        return _prototypeManager.Index<JobPrototype>(highPriorityJob?.Id ?? SharedGameTicker.FallbackOverflowJob); // DeltaV - the high prio job may be null
     }
 
     private void GiveDummyLoadout(RoleLoadout? roleLoadout)

@@ -7,6 +7,7 @@ using Content.Server._CD.Records;
 using Content.Server.Afk;
 using Content.Server.Database;
 using Content.Shared._CD.Records;
+using Content.Shared._DV.Preferences; // DeltaV - Preference Scoped Job Priorities & Antags
 using Content.Shared._DV.Species;
 using Content.Shared._DV.Traits; // Delta-V Hidden species
 using Content.Shared.Body;
@@ -63,6 +64,12 @@ namespace Content.Server.Preferences.Managers
             _netManager.RegisterNetMessage<MsgUpdateCharacter>(HandleUpdateCharacterMessage);
             _netManager.RegisterNetMessage<MsgDeleteCharacter>(HandleDeleteCharacterMessage);
             _netManager.RegisterNetMessage<MsgUpdateConstructionFavorites>(HandleUpdateConstructionFavoritesMessage);
+
+            // DeltaV - Begin Changes - Antag Profiles & Multi-Character Ready
+            _netManager.RegisterNetMessage<MsgUpdatePreferredJobPriorities>(HandleUpdatePreferredJobPriorities);
+            _netManager.RegisterNetMessage<MsgUpdatePreferredEnabledAntags>(HandleUpdatePreferredEnabledAntags);
+            // DeltaV - End Changes
+
             _sawmill = _log.GetSawmill("prefs");
         }
 
@@ -91,7 +98,19 @@ namespace Content.Server.Preferences.Managers
             foreach (var favorite in prefs.ConstructionFavorites)
                 constructionFavorites.Add(new ProtoId<ConstructionPrototype>(favorite));
 
-            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor), constructionFavorites);
+            // DeltaV - Begin Changes - Antag Profiles & Multi-Character Ready
+            var jobPriorities = new Dictionary<ProtoId<JobPrototype>, JobPriority>();
+            foreach (var prefsJob in prefs.Jobs)
+            {
+                jobPriorities.Add(new(prefsJob.JobName), (JobPriority)prefsJob.Priority);
+            }
+
+            var antags = prefs.Antags.Select(playerAntag => new ProtoId<AntagPrototype>(playerAntag.AntagName));
+            // DeltaV - End Changes
+
+            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor), constructionFavorites,
+                jobPriorities, // DeltaV - Antag Profiles & Multi-Character Ready
+                antags); // DeltaV - Antag Profiles & Multi-Character Ready
         }
 
         internal HumanoidCharacterProfile ConvertProfiles(Profile profile)
@@ -199,7 +218,9 @@ namespace Content.Server.Preferences.Managers
                 traits.ToHashSet(),
                 loadouts,
                 profile.CDProfile?.Height ?? 1.0f, // CD - Character Records
-                cdRecords // CD - Character Recordss
+                cdRecords, // CD - Character Recordss
+                (CharacterProfileFaction) profile.Faction, // DeltaV - Add Profile Faction
+                profile.Enabled // DeltaV - Allow profile toggling.
             );
         }
 
@@ -227,7 +248,9 @@ namespace Content.Server.Preferences.Managers
                 return;
             }
 
-            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, index, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
+            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, index, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites,
+                curPrefs.JobPriorities, // DeltaV - Antag Profiles & Multi-Character Ready
+                curPrefs.Antags); // DeltaV - Antag Profiles & Multi-Character Ready
             _afkManager.PlayerDidAction(message.MsgChannel);
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
@@ -271,7 +294,9 @@ namespace Content.Server.Preferences.Managers
                 [slot] = profile
             };
 
-            prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
+            prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites,
+                curPrefs.JobPriorities, // DeltaV - Antag Profiles & Multi-Character Ready
+                curPrefs.Antags); // DeltaV - Antag Profiles & Multi-Character Ready
 
             if (ShouldStorePrefs(session.Channel.AuthType))
                 await _db.SaveCharacterSlotAsync(userId, profile, slot);
@@ -286,7 +311,10 @@ namespace Content.Server.Preferences.Managers
             }
 
             var curPrefs = prefsData.Prefs!;
-            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, favorites);
+
+            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, favorites,
+                curPrefs.JobPriorities, // DeltaV - Antag Profiles & Multi-Character Ready
+                curPrefs.Antags); // DeltaV - Antag Profiles & Multi-Character Ready
 
             var session = _playerManager.GetSessionById(userId);
             if (ShouldStorePrefs(session.Channel.AuthType))
@@ -330,7 +358,9 @@ namespace Content.Server.Preferences.Managers
             var arr = new Dictionary<int, HumanoidCharacterProfile>(curPrefs.Characters);
             arr.Remove(slot);
 
-            prefsData.Prefs = new PlayerPreferences(arr, nextSlot ?? curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
+            prefsData.Prefs = new PlayerPreferences(arr, nextSlot ?? curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites,
+                curPrefs.JobPriorities, // DeltaV - Antag Profiles & Multi-Character Ready
+                curPrefs.Antags); // DeltaV - Antag Profiles & Multi-Character Ready
             _afkManager.PlayerDidAction(message.MsgChannel);
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
@@ -372,7 +402,9 @@ namespace Content.Server.Preferences.Managers
             }
 
             var curPrefs = prefsData.Prefs!;
-            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, validatedList);
+            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, validatedList,
+                curPrefs.JobPriorities, // DeltaV - Antag Profiles & Multi-Character Ready
+                curPrefs.Antags); // DeltaV - Antag Profiles & Multi-Character Ready
             _afkManager.PlayerDidAction(message.MsgChannel);
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
@@ -392,7 +424,7 @@ namespace Content.Server.Preferences.Managers
                     PrefsLoaded = true,
                     Prefs = new PlayerPreferences(
                         new[] { new KeyValuePair<int, HumanoidCharacterProfile>(0, HumanoidCharacterProfile.Random()) },
-                        0, Color.Transparent, [])
+                        0, Color.Transparent, [], [], []) // DeltaV - Antag Profiles & Multi-Character Ready
                 };
 
                 _cachedPlayerPrefs[session.UserId] = prefsData;
@@ -436,12 +468,16 @@ namespace Content.Server.Preferences.Managers
                 {
                     var newID = curId + 1;
                     var newCharacter = HumanoidCharacterProfile.Random();
-                    msg.Preferences = new(msg.Preferences.Characters.Append(new(newID, newCharacter)), newID, msg.Preferences.AdminOOCColor, msg.Preferences.ConstructionFavorites);
+                    msg.Preferences = new(msg.Preferences.Characters.Append(new(newID, newCharacter)), newID, msg.Preferences.AdminOOCColor, msg.Preferences.ConstructionFavorites,
+                        msg.Preferences.JobPriorities, // DeltaV - Antag Profiles & Multi-Character Ready
+                        msg.Preferences.Antags); // DeltaV - Antag Profiles & Multi-Character Ready
                 }
                 else
                 {
                     var newID = msg.Preferences.Characters.Keys.Where(k => k > curId).Min();
-                    msg.Preferences = new(msg.Preferences.Characters, newID, msg.Preferences.AdminOOCColor, msg.Preferences.ConstructionFavorites);
+                    msg.Preferences = new(msg.Preferences.Characters, newID, msg.Preferences.AdminOOCColor, msg.Preferences.ConstructionFavorites,
+                        msg.Preferences.JobPriorities, // DeltaV - Antag Profiles & Multi-Character Ready
+                        msg.Preferences.Antags); // DeltaV - Antag Profiles & Multi-Character Ready
                 }
             }
             // End DeltaV
@@ -530,7 +566,9 @@ namespace Content.Server.Preferences.Managers
             return new PlayerPreferences(prefs.Characters.Select(p =>
             {
                 return new KeyValuePair<int, HumanoidCharacterProfile>(p.Key, p.Value.Validated(session, collection));
-            }), prefs.SelectedCharacterIndex, prefs.AdminOOCColor, prefs.ConstructionFavorites);
+            }), prefs.SelectedCharacterIndex, prefs.AdminOOCColor, prefs.ConstructionFavorites,
+            prefs.JobPriorities, // DeltaV - Antag Profiles & Multi-Character Ready
+            prefs.Antags); // DeltaV - Antag Profiles & Multi-Character Ready);
         }
 
         public IEnumerable<KeyValuePair<NetUserId, HumanoidCharacterProfile>> GetSelectedProfilesForPlayers(

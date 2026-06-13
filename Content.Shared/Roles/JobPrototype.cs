@@ -1,3 +1,4 @@
+using Content.Shared._DV.Preferences; // DeltaV - Add Profile Faction
 using Content.Shared.Access;
 using Content.Shared.Guidebook;
 using Content.Shared.Players.PlayTimeTracking;
@@ -66,6 +67,12 @@ public sealed partial class JobPrototype : IPrototype
     /// </summary>
     [DataField]
     public bool SetPreference = true;
+
+    /// <summary>
+    ///     DeltaV - Which profile factions should this job show in preferences for?
+    /// </summary>
+    [DataField]
+    public HashSet<CharacterProfileFaction> VisibleProfileFactions { get; set; } = [ CharacterProfileFaction.Crew ];
 
     /// <summary>
     /// Should the selected traits be applied for this job?

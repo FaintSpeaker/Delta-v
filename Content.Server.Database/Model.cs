@@ -52,6 +52,8 @@ namespace Content.Server.Database
         public DbSet<DVModel.SeenTip> DVSeenTips { get; set; } = null!; // DeltaV - Tips
         public DbSet<CustomVoteLog> CustomVoteLog { get; set; } = null!;
         public DbSet<CustomVoteLogOption> CustomVoteLogOption { get; set; } = null!;
+        public DbSet<DVModel.PlayerJob> DVPlayerJobs { get; set; } = null!; // DeltaV - Player Preferences Scoped Job Priorities
+        public DbSet<DVModel.PlayerAntag> DVPlayerAntag { get; set; } = null!; // DeltaV - Player Preferences Scoped Antag Selection
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -346,6 +348,8 @@ namespace Content.Server.Database
         public string AdminOOCColor { get; set; } = null!;
         public List<string> ConstructionFavorites { get; set; } = new();
         public List<Profile> Profiles { get; } = new();
+        public List<DVModel.PlayerJob> Jobs { get; } = new(); // DeltaV - Add Preference Scoped Job Priorities
+        public List<DVModel.PlayerAntag> Antags { get; } = new(); // DeltaV - Add Preference Scoped Enabled Antags
     }
 
     public class Profile
@@ -367,6 +371,16 @@ namespace Content.Server.Database
         public string EyeColor { get; set; } = null!;
         public string SkinColor { get; set; } = null!;
         public int SpawnPriority { get; set; } = 0;
+        // DeltaV - Begin Additions (Profile Faction)
+        [Column("dv_profile_faction")] 
+        public DVModel.DbCharacterProfileFaction Faction { get; set; } = DVModel.DbCharacterProfileFaction.Crew;
+        // DeltaV - End Additions (Profile Faction)
+
+        /// <summary>
+        /// DeltaV: Allow profile toggling.
+        /// </summary>
+        [Column("dv_profile_enabled")]
+        public bool Enabled { get; set; } = true;
         public List<Job> Jobs { get; } = new();
         public List<Antag> Antags { get; } = new();
         public List<Trait> Traits { get; } = new();
