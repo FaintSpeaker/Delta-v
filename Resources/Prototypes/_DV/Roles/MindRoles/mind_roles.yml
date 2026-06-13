@@ -152,3 +152,12 @@
     subtype: role-subtype-ratking
     exclusiveAntag: true
   - type: RatKingRole
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleSyndicateReinforcement
+  name: Syndicate Reinforcement Role
+  components:
+  - type: MindRole
+    roleType: TeamAntagonist
+    antagPrototype: SyndicateReinforcement
