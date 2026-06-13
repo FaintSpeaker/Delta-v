@@ -3,6 +3,11 @@
   name: roles-antag-roboneuroticist-name
   objective: roles-antag-roboneuroticist-objective
   antagonist: true # making evil borgs
+  setPreference: true # Allow to be customized
+  primaryRole: true
+  icon: JobIconSyndicateRoboticist
+  visibleProfileFactions: 
+  - Antagonist
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 48h
