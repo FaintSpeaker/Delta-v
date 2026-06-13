@@ -26,7 +26,8 @@ public sealed partial class HumanoidProfileEditor
 
     private List<(string, RequirementsSelector)> _jobPriorities = new();
 
-    private readonly Dictionary<string, BoxContainer> _jobCategories;
+    // DeltaV - Moved to JobsTab and RolesTab control
+    // private readonly Dictionary<string, BoxContainer> _jobCategories;
 
     /// <summary>
     /// Updates selected job priorities to the profile's.
@@ -112,6 +113,13 @@ public sealed partial class HumanoidProfileEditor
     /// </summary>
     public void RefreshJobs()
     {
+        // DeltaV - Begin Changes (Move jobs to a dedicated control)
+        Jobs.Profile = Profile;
+        Jobs.Refresh();
+        RefreshLoadouts();
+
+        // Original code below.
+        /*
         JobList.RemoveAllChildren();
         _jobCategories.Clear();
         _jobPriorities.Clear();
@@ -292,10 +300,18 @@ public sealed partial class HumanoidProfileEditor
         }
 
         UpdateJobPriorities();
+        // DeltaV - End Changes (Move jobs to a dedicated control) */
     }
 
     public void RefreshAntags()
     {
+        // DeltaV - Begin Changes (Move antags to a dedicated control)
+        Antags.Profile = Profile;
+        Antags.Refresh();
+        RefreshLoadouts();
+
+        // Original code below.
+        /*
         AntagList.RemoveAllChildren();
         var items = new[]
         {
@@ -356,5 +372,6 @@ public sealed partial class HumanoidProfileEditor
 
             AntagList.AddChild(antagContainer);
         }
+        // DeltaV - End Changes (Move antags to a dedicated control) */
     }
 }
