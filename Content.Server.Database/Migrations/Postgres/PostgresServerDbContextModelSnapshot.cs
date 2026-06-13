@@ -988,6 +988,69 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.ToTable("custom_vote_log_option", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.DVModel+PlayerAntag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("dv_player_antags_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AntagName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("antag_name");
+
+                    b.Property<int>("PreferenceId")
+                        .HasColumnType("integer")
+                        .HasColumnName("preference_id");
+
+                    b.HasKey("Id")
+                        .HasName("PK_dv_player_antags");
+
+                    b.HasIndex("PreferenceId", "AntagName")
+                        .IsUnique()
+                        .HasDatabaseName("IX_dv_player_antags_preference_id_antag_name");
+
+                    b.ToTable("dv_player_antags", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.DVModel+PlayerJob", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("dv_player_jobs_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("JobName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("job_name");
+
+                    b.Property<int>("PreferenceId")
+                        .HasColumnType("integer")
+                        .HasColumnName("preference_id");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer")
+                        .HasColumnName("priority");
+
+                    b.HasKey("Id")
+                        .HasName("PK_dv_player_jobs");
+
+                    b.HasIndex("PreferenceId")
+                        .HasDatabaseName("IX_dv_player_jobs_preference_id");
+
+                    b.HasIndex("PreferenceId", "JobName")
+                        .IsUnique()
+                        .HasDatabaseName("IX_dv_player_jobs_preference_id_job_name");
+
+                    b.ToTable("dv_player_jobs", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.DVModel+SeenTip", b =>
                 {
                     b.Property<int>("Id")
@@ -1223,6 +1286,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("char_name");
 
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("dv_profile_enabled");
+
                     b.Property<string>("EyeColor")
                         .IsRequired()
                         .HasColumnType("text")
@@ -1237,6 +1304,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("facial_hair_name");
+
+                    b.Property<byte>("Faction")
+                        .HasColumnType("smallint")
+                        .HasColumnName("dv_profile_faction");
 
                     b.Property<string>("FlavorText")
                         .IsRequired()
@@ -2060,6 +2131,30 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.Navigation("Vote");
                 });
 
+            modelBuilder.Entity("Content.Server.Database.DVModel+PlayerAntag", b =>
+                {
+                    b.HasOne("Content.Server.Database.Preference", "Preference")
+                        .WithMany("Antags")
+                        .HasForeignKey("PreferenceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_dv_player_antags_preference_preference_id");
+
+                    b.Navigation("Preference");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.DVModel+PlayerJob", b =>
+                {
+                    b.HasOne("Content.Server.Database.Preference", "Preference")
+                        .WithMany("Jobs")
+                        .HasForeignKey("PreferenceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_dv_player_jobs_preference_preference_id");
+
+                    b.Navigation("Preference");
+                });
+
             modelBuilder.Entity("Content.Server.Database.DVModel+SeenTip", b =>
                 {
                     b.HasOne("Content.Server.Database.Player", null)
@@ -2335,6 +2430,10 @@ namespace Content.Server.Database.Migrations.Postgres
 
             modelBuilder.Entity("Content.Server.Database.Preference", b =>
                 {
+                    b.Navigation("Antags");
+
+                    b.Navigation("Jobs");
+
                     b.Navigation("Profiles");
                 });
 

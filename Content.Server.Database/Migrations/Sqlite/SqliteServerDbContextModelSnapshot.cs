@@ -15,7 +15,7 @@ namespace Content.Server.Database.Migrations.Sqlite
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.0");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.6");
 
             modelBuilder.Entity("Content.Server.Database.Admin", b =>
                 {
@@ -932,6 +932,65 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("custom_vote_log_option", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.DVModel+PlayerAntag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("dv_player_antags_id");
+
+                    b.Property<string>("AntagName")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("antag_name");
+
+                    b.Property<int>("PreferenceId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("preference_id");
+
+                    b.HasKey("Id")
+                        .HasName("PK_dv_player_antags");
+
+                    b.HasIndex("PreferenceId", "AntagName")
+                        .IsUnique()
+                        .HasDatabaseName("IX_dv_player_antags_preference_id_antag_name");
+
+                    b.ToTable("dv_player_antags", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.DVModel+PlayerJob", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("dv_player_jobs_id");
+
+                    b.Property<string>("JobName")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("job_name");
+
+                    b.Property<int>("PreferenceId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("preference_id");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("priority");
+
+                    b.HasKey("Id")
+                        .HasName("PK_dv_player_jobs");
+
+                    b.HasIndex("PreferenceId")
+                        .HasDatabaseName("IX_dv_player_jobs_preference_id");
+
+                    b.HasIndex("PreferenceId", "JobName")
+                        .IsUnique()
+                        .HasDatabaseName("IX_dv_player_jobs_preference_id_job_name");
+
+                    b.ToTable("dv_player_jobs", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.DVModel+SeenTip", b =>
                 {
                     b.Property<int>("Id")
@@ -1153,6 +1212,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("char_name");
 
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("dv_profile_enabled");
+
                     b.Property<string>("EyeColor")
                         .IsRequired()
                         .HasColumnType("TEXT")
@@ -1167,6 +1230,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("facial_hair_name");
+
+                    b.Property<byte>("Faction")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("dv_profile_faction");
 
                     b.Property<string>("FlavorText")
                         .IsRequired()
@@ -1972,6 +2039,30 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Vote");
                 });
 
+            modelBuilder.Entity("Content.Server.Database.DVModel+PlayerAntag", b =>
+                {
+                    b.HasOne("Content.Server.Database.Preference", "Preference")
+                        .WithMany("Antags")
+                        .HasForeignKey("PreferenceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_dv_player_antags_preference_preference_id");
+
+                    b.Navigation("Preference");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.DVModel+PlayerJob", b =>
+                {
+                    b.HasOne("Content.Server.Database.Preference", "Preference")
+                        .WithMany("Jobs")
+                        .HasForeignKey("PreferenceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_dv_player_jobs_preference_preference_id");
+
+                    b.Navigation("Preference");
+                });
+
             modelBuilder.Entity("Content.Server.Database.DVModel+SeenTip", b =>
                 {
                     b.HasOne("Content.Server.Database.Player", null)
@@ -2247,6 +2338,10 @@ namespace Content.Server.Database.Migrations.Sqlite
 
             modelBuilder.Entity("Content.Server.Database.Preference", b =>
                 {
+                    b.Navigation("Antags");
+
+                    b.Navigation("Jobs");
+
                     b.Navigation("Profiles");
                 });
 
