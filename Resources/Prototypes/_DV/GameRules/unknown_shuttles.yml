@@ -112,7 +112,8 @@
   - type: LoadMapRule
     gridPath: /Maps/_DV/Shuttles/Event/Professional.yml
   - type: AntagSpawner
-    prototype: MobHuman
+    allowAntagProfiles: true
+    prototype: MobDefaultHitman
   - type: AntagObjectives
     objectives:
     - HitmanSurviveObjective

@@ -5,6 +5,9 @@
   antagonist: true
   setPreference: true
   icon: JobIconHitman
+  visibleProfileFactions:
+  - Antagonist
+  - Crew
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 24h # works for thief works for me
@@ -38,16 +41,10 @@
     color: yellow
     sound: /Audio/_DV/Ambience/Antag/hitman_briefing_piano_between.ogg
   components:
-  - type: RandomMetadata
-    nameSegments:
-    - NamesFakeHumanFirst
-    - NamesFakeHumanLast
-    nameFormat: name-format-standard
-  - type: RandomHumanoidAppearance
-    randomizeName: false
   - type: AutoImplant
     implants:
     - HitmanCardImplant
+  - type: IdBind
   mindRoles:
   - MindRoleHitman
 
@@ -72,3 +69,16 @@
     back:
     - HitmanCase
     - EncryptionKeyFreelance
+
+- type: entity
+  parent: MobHuman
+  id: MobDefaultHitman
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesFakeHumanFirst
+    - NamesFakeHumanLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidAppearance
+    randomizeName: false
