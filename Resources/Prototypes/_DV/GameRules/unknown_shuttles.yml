@@ -82,7 +82,8 @@
   - type: LoadMapRule
     gridPath: /Maps/_DV/Shuttles/Event/strongbox.yml
   - type: AntagSpawner
-    prototype: MobHuman
+    allowAntagProfiles: true
+    prototype: MobDefaultArmsDealer
   - type: AntagObjectives
     objectives:
     - ArmsdealerSurviveObjective

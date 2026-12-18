@@ -6,7 +6,7 @@
   setPreference: true # Allow to be customized
   primaryRole: true
   icon: JobIconArmsDealer
-  visibleProfileFactions: 
+  visibleProfileFactions:
   - Antagonist
   requirements:
   - !type:OverallPlaytimeRequirement
@@ -27,16 +27,10 @@
   roleLoadout:
   - RoleSurvivalStandard
   components:
-  - type: RandomMetadata
-    nameSegments:
-    - NamesFakeHumanFirst
-    - NamesFakeHumanLast
-    nameFormat: name-format-standard
-  - type: RandomHumanoidAppearance
-    randomizeName: false
   - type: NpcFactionMember
     factions:
     - Syndicate
+  - type: IdBind
   mindRoles:
   - MindRoleArmsdealer
 
@@ -56,3 +50,16 @@
     head: ClothingHeadHatFedoraBlack
   inhand:
   - BriefcaseRecruiterArmsdealer
+
+- type: entity
+  parent: MobHuman
+  id: MobDefaultArmsDealer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesFakeHumanFirst
+    - NamesFakeHumanLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidAppearance
+    randomizeName: false
