@@ -6,7 +6,7 @@
   setPreference: true # Allow to be customized
   primaryRole: true
   icon: JobIconSyndicateRoboticist
-  visibleProfileFactions: 
+  visibleProfileFactions:
   - Antagonist
   requirements:
   - !type:OverallPlaytimeRequirement
@@ -24,19 +24,12 @@
   roleLoadout:
   - RoleSurvivalStandard
   components:
-  - type: RandomMetadata
-    nameSegments:
-    - NamesHologram
-    - NamesMilitaryLast
-    nameFormat: name-format-standard
   - type: EmitSoundOnSpawn # evil sound
     sound: /Audio/Ambience/Antag/emagged_borg.ogg
-  - type: RandomHumanoidAppearance
-    randomizeName: false
-    keepGender: true
   - type: NpcFactionMember
     factions:
     - Syndicate
+  - type: IdBind # DeltaV - Bind Id
   mindRoles:
   - MindRoleRoboNeuroticist
 
@@ -63,3 +56,17 @@
     - NukeCoreContainer
     - SyndicateCircuitBoard
     - RoboNeuroticistPointer
+
+- type: entity
+  parent: MobHuman
+  id: MobDefaultRoboNeuroticist
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesHologram
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    keepGender: true

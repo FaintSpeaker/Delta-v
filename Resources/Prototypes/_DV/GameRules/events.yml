@@ -212,7 +212,8 @@
   - type: LoadMapRule
     gridPath: /Maps/_DV/Shuttles/Event/haibu.yml # was /Maps/_DV/Shuttles/Admin/roboneuroticist_ship.yml
   - type: AntagSpawner
-    prototype: MobHuman
+    allowAntagProfiles: true
+    prototype: MobDefaultRoboNeuroticist
   - type: AntagObjectives
     objectives:
     - RoboNeuroticistSurviveObjective
