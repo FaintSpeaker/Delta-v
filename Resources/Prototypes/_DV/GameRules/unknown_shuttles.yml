@@ -25,7 +25,8 @@
   - type: LoadMapRule
     gridPath: /Maps/_DV/Shuttles/Event/census.yml # Was /Maps/_DV/Shuttles/Admin/recruiter_ship.yml
   - type: AntagSpawner
-    prototype: MobHuman
+    allowAntagProfiles: true
+    prototype: MobDefaultSyndicateRecruiter
   - type: AntagObjectives
     objectives:
     - RecruiterEscapeObjective

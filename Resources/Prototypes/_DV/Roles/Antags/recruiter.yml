@@ -6,7 +6,7 @@
   setPreference: true # Allow to be customized
   primaryRole: true
   icon: JobIconSyndicateRecruiter
-  visibleProfileFactions: 
+  visibleProfileFactions:
   - Antagonist
   requirements:
   - !type:OverallPlaytimeRequirement
@@ -24,16 +24,10 @@
   roleLoadout:
   - RoleSurvivalStandard
   components:
-  - type: RandomMetadata
-    nameSegments:
-    - NamesFakeHumanFirst
-    - NamesFakeHumanLast
-    nameFormat: name-format-standard
-  - type: RandomHumanoidAppearance
-    randomizeName: false
   - type: NpcFactionMember
     factions:
     - Syndicate
+  - type: IdBind
   mindRoles:
   - MindRoleRecruiter
 
@@ -54,3 +48,16 @@
     belt: ClothingBeltSyndicateUtility
   inhand:
     - RecruiterBriefcase
+
+- type: entity
+  parent: MobHuman
+  id: MobDefaultSyndicateRecruiter
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesFakeHumanFirst
+    - NamesFakeHumanLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidAppearance
+    randomizeName: false
