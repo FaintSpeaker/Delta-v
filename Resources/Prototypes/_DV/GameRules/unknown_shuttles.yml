@@ -54,7 +54,8 @@
   - type: LoadMapRule
     gridPath: /Maps/_DV/Shuttles/Event/synthesis_ship.yml
   - type: AntagSpawner
-    prototype: MobHuman
+    allowAntagProfiles: true
+    prototype: MobDefaultSynthesisSpecialist
   - type: AntagObjectives
     objectives:
     - SynthesisSurviveObjective
