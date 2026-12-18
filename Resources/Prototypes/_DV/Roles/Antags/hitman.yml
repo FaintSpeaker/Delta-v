@@ -4,6 +4,7 @@
   objective: roles-antag-hitman-objective
   antagonist: true
   setPreference: true
+  icon: JobIconHitman
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 24h # works for thief works for me

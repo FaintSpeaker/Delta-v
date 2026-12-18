@@ -5,6 +5,7 @@
   setPreference: true
   objective: roles-antag-syndicate-agent-objective
   guides: [ Traitors ]
+  icon: JobIconSyndicate # DeltaV - icon for UI list
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 24h # DeltaV - was 1h
@@ -32,6 +33,7 @@
   setPreference: true
   objective: roles-antag-syndicate-agent-sleeper-objective
   guides: [ Traitors ]
+  icon: JobIconSyndicate # DeltaV - icon for UI list
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 24h # DeltaV - was 1h

@@ -152,3 +152,45 @@
     sprite: /Textures/_DV/Interface/Misc/antag_icons.rsi
     state: XenoborgCore
   jobName: roles-antag-mothership-core-name
+
+# Other
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconInitialInfected
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: InitialInfected
+  jobName: roles-antag-initial-infected-name
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconHeadRevolutionary
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: HeadRevolutionary
+  jobName: roles-antag-rev-head-name
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCosmicCult
+  icon:
+    sprite: /Textures/_DV/CosmicCult/Icons/antag_icons.rsi
+    state: CosmicCult
+  jobName: roles-antag-cosmiccult-name
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconConspirator
+  icon:
+    sprite: /Textures/_Harmony/Interface/Misc/job_icons.rsi
+    state: Conspirator
+  jobName: roles-antag-conspirator-name
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconHitman
+  icon:
+    sprite: /Textures/_DV/Interface/Misc/job_icons.rsi
+    state: Hitman
+  jobName: roles-antag-hitman-name

@@ -5,6 +5,7 @@
   setPreference: true
   objective: roles-antag-rev-head-objective
   guides: [ Revolutionaries ]
+  icon: JobIconHeadRevolutionary # DeltaV - icon for UI list
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 48h # DeltaV - was 1h

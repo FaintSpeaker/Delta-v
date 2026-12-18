@@ -11,6 +11,7 @@
   setPreference: true
   objective: roles-antag-devil-description
   guides: [ Devil ]
+  icon: JobIconNoId
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 30h

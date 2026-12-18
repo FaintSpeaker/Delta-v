@@ -5,6 +5,7 @@
   setPreference: true
   objective: roles-antag-thief-objective
   guides: [ Thieves ]
+  icon: JobIconNoId # DeltaV - icon for UI list
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 24h # DeltaV - was 1h
