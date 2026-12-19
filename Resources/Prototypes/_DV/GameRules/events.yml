@@ -115,6 +115,14 @@
     distanceModifier: 3
   # TODO: funny trolling or intel related objectives
   - type: AntagLoadProfileRule
+    allowAntagProfiles: true
+    fallbackComponents:
+    - type: RandomHumanoidAppearance
+      randomizeName: false
+      keepGender: true
+    - type: RandomMetadata
+      nameSegments:
+      - NamesDeathCommando
   - type: AntagSelection
     agentName: listening-post-round-end-agent-name
     antags:

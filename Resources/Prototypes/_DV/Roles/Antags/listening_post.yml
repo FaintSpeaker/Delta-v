@@ -5,7 +5,7 @@
   setPreference: true # Allow to be customized
   primaryRole: true
   icon: JobIconSyndicate
-  visibleProfileFactions: 
+  visibleProfileFactions:
   - Antagonist
   objective: roles-antag-listening-post-objective
   requirements: # Worth considering these numbers for the goal of making sure someone willing to MRP takes this.
@@ -30,12 +30,6 @@
   roleLoadout:
   - RoleSurvivalStandard
   components:
-  - type: RandomHumanoidAppearance
-    randomizeName: false
-    keepGender: true
-  - type: RandomMetadata
-    nameSegments:
-    - NamesDeathCommando
   - type: AutoImplant
     implants:
     - DeathAcidifierImplant
@@ -46,5 +40,6 @@
   - type: ActiveRadio
     channels:
     - Binary
+  - type: IdBind
   mindRoles:
   - MindRoleListeningPost
