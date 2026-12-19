@@ -56,7 +56,7 @@ public sealed class AntagSpawnerSystem : EntitySystem
     /// <summary>
     /// DeltaV - Allow using character profiles for antag spawners.
     /// </summary>
-    private HumanoidCharacterProfile? GetAnyAntagProfile(ICommonSession? session, AntagSpecifierPrototype antagSpec)
+    public HumanoidCharacterProfile? GetAnyAntagProfile(ICommonSession? session, AntagSpecifierPrototype antagSpec)
     {
         if (antagSpec.MindRoles is not { } mindRoles)
             return null; // No mind roles, so we can't get the antag prototype.

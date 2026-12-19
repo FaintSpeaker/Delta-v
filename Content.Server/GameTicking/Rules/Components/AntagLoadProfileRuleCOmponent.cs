@@ -20,4 +20,16 @@ public sealed partial class AntagLoadProfileRuleComponent : Component
     /// </summary>
     [DataField]
     public HashSet<ProtoId<SpeciesPrototype>>? SpeciesOverrideBlacklist;
+
+    /// <summary>
+    ///     DeltaV - Whether to allow the antag to be loaded from a profile.
+    /// </summary>
+    [DataField]
+    public bool AllowAntagProfiles;
+
+    /// <summary>
+    ///     DeltaV - Components to add when a profile could not be loaded, or <see cref="AllowAntagProfiles"/> is false.
+    /// </summary>
+    [DataField]
+    public ComponentRegistry? FallbackComponents;
 }

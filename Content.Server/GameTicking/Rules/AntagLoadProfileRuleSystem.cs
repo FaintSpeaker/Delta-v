@@ -14,6 +14,8 @@ public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoa
     [Dependency] private HumanoidProfileSystem _humanoidProfile = default!;
     [Dependency] private IServerPreferencesManager _prefs = default!;
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
+    [Dependency] private AntagSpawnerSystem _antagSpawner = default!; // DeltaV - Antag profiles
+    [Dependency] private MetaDataSystem _meta = default!; // DeltaV - Antag Profiles
 
     public override void Initialize()
     {
@@ -27,9 +29,20 @@ public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoa
         if (args.Handled)
             return;
 
-        var profile = args.Session != null
+        // DeltaV - Begin Changes - Antag Profiles
+        HumanoidCharacterProfile? profile = null;
+        var applyFallbackComponents = true;
+
+        if (ent.Comp.AllowAntagProfiles && _antagSpawner.GetAnyAntagProfile(args.Session, args.Antag) is {} antagProfile)
+        {
+            profile = antagProfile;
+            applyFallbackComponents = false;
+        }
+
+        profile ??= args.Session != null
             ? _prefs.GetPreferences(args.Session.UserId).SelectedCharacter as HumanoidCharacterProfile
             : HumanoidCharacterProfile.RandomWithSpecies();
+        // DeltaV - End Changes - Antag Profiles
 
 
         if (profile?.Species is not { } speciesId || !ProtoMan.Resolve(speciesId, out var species))
@@ -48,6 +61,10 @@ public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoa
         {
             _visualBody.ApplyProfileTo(args.Entity.Value, humanoidProfile);
             _humanoidProfile.ApplyProfileTo(args.Entity.Value, humanoidProfile);
+            _meta.SetEntityName(args.Entity.Value, profile.Name); // DeltaV - Antag Profiles
         }
+
+        if (applyFallbackComponents && ent.Comp.FallbackComponents is {} comps) // DeltaV - Antag Profiles Fallback
+            EntityManager.AddComponents(args.Entity.Value, comps);
     }
 }
