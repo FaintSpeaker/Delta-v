@@ -255,6 +255,11 @@
     message: psionic-power-precognition-ninja-spawn-result-message
   - type: SpaceSpawnRule
   - type: AntagLoadProfileRule
+    allowAntagProfiles: true # DeltaV - Antag Profiles
+    fallbackComponents: # DeltaV - Antag Profiles Fallback
+    - type: RandomHumanoidAppearance # DeltaV - Ninja random appearance on fallback
+      randomizeName: false
+      keepGender: true
   - type: AntagObjectives
     objectives:
     #- StealResearchObjective # DeltaV: Moved to random objectives

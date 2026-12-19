@@ -42,9 +42,7 @@
     nameFormat: name-format-ninja
   # DeltaV Start - Ninja Changes.
   - type: TargetObjectiveImmune # How would they know the ninja is there?
-  - type: RandomHumanoidAppearance # make ninja have random appearance
-    randomizeName: false
-    keepGender: true
+  - type: IdBind
   # DeltaV End.
   mindRoles:
   - MindRoleNinja
