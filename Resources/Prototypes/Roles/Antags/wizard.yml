@@ -14,7 +14,7 @@
   playerPreference: true
   primaryRole: true
   icon: JobIconWizard
-  visibleProfileFactions: 
+  visibleProfileFactions:
   - Antagonist
   # DeltaV - End Additions - Antagonist Character Profiles
   objective: roles-antag-wizard-objective # TODO: maybe give random objs and stationary ones from AntagObjectives and AntagRandomObjectives
@@ -40,13 +40,12 @@
   - type: NpcFactionMember
     factions:
     - Wizard
-  - type: RandomMetadata
-    nameSegments:
-    - NamesWizardFirst
-    - NamesWizardLast
-    nameFormat: name-format-wizard
-  - type: RandomHumanoidAppearance # DeltaV - randomizes character
+#  - type: RandomMetadata # DeltaV - Move this to the AntagLoadProfileRule for Antag Profile support
+#    nameSegments:
+#    - NamesWizardFirst
+#    - NamesWizardLast
+#    nameFormat: name-format-wizard
   mindRoles:
   - MindRoleWizard
-
+  prefRoles: [ Wizard ] # DeltaV - for testing purposes.
 # See wizard_startinggear for wiz start gear options

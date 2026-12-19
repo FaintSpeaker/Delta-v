@@ -323,7 +323,15 @@
     - !type:FixedAntagCount
       proto: Wizard
   - type: AntagLoadProfileRule
+    allowAntagProfiles: true # DeltaV - Antag Profiles
     speciesOverride: Human
+    fallbackComponents: # DeltaV - Begin Changes - Randomize on fallback
+    - type: RandomMetadata
+      nameSegments:
+      - NamesWizardFirst
+      - NamesWizardLast
+      nameFormat: name-format-wizard
+    - type: RandomHumanoidAppearance # DeltaV - End Changes
 
 - type: entity
   parent: [ BaseWizardRule, BaseRoundstartAntagRule ]
