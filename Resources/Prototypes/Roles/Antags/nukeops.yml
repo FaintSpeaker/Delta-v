@@ -7,7 +7,7 @@
   playerPreference: true
   primaryRole: true
   icon: JobIconSyndicateOperative
-  visibleProfileFactions: 
+  visibleProfileFactions:
   - Antagonist
   # DeltaV - End Additions - Antagonist Character Profiles
   objective: roles-antag-nuclear-operative-objective
@@ -34,7 +34,7 @@
   playerPreference: true
   primaryRole: true
   icon: JobIconSyndicateCorpsman
-  visibleProfileFactions: 
+  visibleProfileFactions:
   - Antagonist
   # DeltaV - End Additions - Antagonist Character Profiles
   objective: roles-antag-nuclear-operative-corpsman-objective # DeltaV
@@ -55,7 +55,7 @@
   playerPreference: true
   primaryRole: true
   icon: JobIconSyndicateCommander
-  visibleProfileFactions: 
+  visibleProfileFactions:
   - Antagonist
   # DeltaV - End Additions - Antagonist Character Profiles
   objective: roles-antag-nuclear-operative-commander-objective
@@ -87,10 +87,8 @@
     - Syndicate
   # DeltaV Start - Antags are randomized and aren't targets.
   - type: TargetObjectiveImmune # Makes sleepers unable to get nukie kill objectives
-  - type: RandomHumanoidAppearance # Make nukies have random appearance
-    randomizeName: false
-    keepGender: true
   # DeltaV End.
+  - type: IdBind # DeltaV - make the default nukie id have their name
 
 - type: antagSpecifier
   parent: BaseNukeops
