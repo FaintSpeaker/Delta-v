@@ -196,6 +196,16 @@
     message: psionic-power-precognition-fugitive-result-message
   - type: FugitiveRule
   - type: AntagLoadProfileRule
+    allowAntagProfiles: true
+    fallbackComponents:
+    - type: RandomHumanoidAppearance
+      randomizeName: false
+      keepGender: true
+    - type: RandomMetadata
+      nameSegments:
+      - NamesFakeHumanFirst
+      - NamesFakeHumanLast
+      nameFormat: name-format-standard
   - type: AntagObjectives
     objectives:
     - FugitiveEscapeObjective

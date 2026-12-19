@@ -5,7 +5,7 @@
   setPreference: true # Allow to be customized
   primaryRole: true
   icon: JobIconPrisoner
-  visibleProfileFactions: 
+  visibleProfileFactions:
   - Antagonist
   objective: roles-antag-fugitive-objective
   requirements:
@@ -22,14 +22,6 @@
   roleLoadout:
   - RoleSurvivalStandard
   components:
-  - type: RandomMetadata
-    nameSegments:
-    - NamesFakeHumanFirst
-    - NamesFakeHumanLast
-    nameFormat: name-format-standard
-  - type: RandomHumanoidAppearance
-    randomizeName: false
-    keepGender: true
   - type: EmitSoundOnSpawn # fell out of the ceiling
     sound: /Audio/Effects/clang.ogg
   mindRoles:
