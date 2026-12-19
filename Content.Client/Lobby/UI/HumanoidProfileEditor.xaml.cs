@@ -155,16 +155,16 @@ namespace Content.Client.Lobby.UI
             Traits.OnTraitsChanged += OnTraitsSelectionChanged; // DeltaV
 
             #region Left
-           
+
             // DeltaV - Begin Changes (Add Profile Faction Selection)
             #region ProfileFaction
-            
+
             foreach (var faction in Enum.GetValues<CharacterProfileFaction>())
             {
                 ProfileFaction.AddItem(Loc.GetString($"character-profile-faction-label-{faction.ToString().ToLowerInvariant()}"), (int) faction);
             }
             ProfileFaction.OnItemSelected += args => SetFaction((CharacterProfileFaction) args.Id);
-            
+
             #endregion ProfileFaction
             // DeltaV - End Changes (Add Profile Faction Selection)
 
@@ -299,7 +299,7 @@ namespace Content.Client.Lobby.UI
             #region Jobs
 
             TabContainer.SetTabTitle(1, Loc.GetString("humanoid-profile-editor-jobs-tab"));
-            
+
             // TODO: move prefs unavailable.
             // PreferenceUnavailableButton.AddItem(
             //     Loc.GetString("humanoid-profile-editor-preference-unavailable-stay-in-lobby-button"),
@@ -317,20 +317,20 @@ namespace Content.Client.Lobby.UI
             // };
 
             // DeltaV - Add Dedicated Antags Tab Control
-            // _jobCategories = new Dictionary<string, BoxContainer>(); 
-            
+            // _jobCategories = new Dictionary<string, BoxContainer>();
+
             // DeltaV - Add Antags Tab
             Antags.GuidebooksOpened += guides => OnOpenGuidebook?.Invoke(guides);
             Antags.LoadoutOpened += AntagsOnLoadoutOpened;
             Antags.RoleToggled += AntagsOnRoleToggled;
 
             RefreshAntags();
-            
+
             // DeltaV - Add Dedicated Jobs Tab Control
             Jobs.GuidebooksOpened += guides => OnOpenGuidebook?.Invoke(guides);
             Jobs.LoadoutOpened += JobsOnLoadoutOpened;
             Jobs.RoleToggled += JobsOnRoleToggled;
-            
+
             RefreshJobs();
 
             #endregion Jobs
@@ -387,9 +387,9 @@ namespace Content.Client.Lobby.UI
             UpdateSpeciesGuidebookIcon();
             IsDirty = false;
         }
-        
+
         /// <summary>
-        /// DeltaV: Handle the "Loadout" button for the <see cref="Antags"/> tab.
+        ///     DeltaV - Handle the "Loadout" button for the <see cref="Antags"/> tab.
         /// </summary>
         private void AntagsOnLoadoutOpened(RoleTab<AntagCategoryPrototype, AntagPrototype>.LoadoutOpeningEventArgs args)
         {
@@ -407,21 +407,21 @@ namespace Content.Client.Lobby.UI
                 loadout.SetDefault(Profile, _playerManager.LocalSession, _prototypeManager);
             }
 
-            // TODO: Antag loadout 
+            // TODO: Antag loadout
             OpenLoadout(null, loadout, roleLoadoutProto);
         }
 
         /// <summary>
-        /// DeltaV: Handle the toggled event for the <see cref="Antags"/> tab.
+        ///     DeltaV - Handle the toggled event for the <see cref="Antags"/> tab.
         /// </summary>
         private void AntagsOnRoleToggled(RoleTab<AntagCategoryPrototype, AntagPrototype>.RoleToggledEventArgs args)
         {
             Profile = Profile?.WithAntagPreference(args.Prototype, args.Active);
             SetDirty();
         }
-        
+
         /// <summary>
-        /// DeltaV: Handle the "Loadout" button for the <see cref="Jobs"/> tab.
+        ///     DeltaV - Handle the "Loadout" button for the <see cref="Jobs"/> tab.
         /// </summary>
         private void JobsOnLoadoutOpened(RoleTab<DepartmentPrototype, JobPrototype>.LoadoutOpeningEventArgs args)
         {
@@ -443,7 +443,7 @@ namespace Content.Client.Lobby.UI
         }
 
         /// <summary>
-        /// DeltaV: Handle the toggled event for the <see cref="Jobs"/> tab.
+        ///     DeltaV - Handle the toggled event for the <see cref="Jobs"/> tab.
         /// </summary>
         private void JobsOnRoleToggled(RoleTab<DepartmentPrototype, JobPrototype>.RoleToggledEventArgs args)
         {
@@ -530,7 +530,7 @@ namespace Content.Client.Lobby.UI
 
             if (Profile != null)
             {
-                // TODO: Preferences...
+                // TODO: Preferences Unavailable
                 //PreferenceUnavailableButton.SelectId((int) Profile.PreferenceUnavailable);
             }
         }
@@ -566,7 +566,7 @@ namespace Content.Client.Lobby.UI
         }
 
         /// <summary>
-        /// DeltaV: Set the viewed profile's faction to the specified value.
+        ///     DeltaV - Set the viewed profile's faction to the specified value.
         /// </summary>
         /// <param name="newFaction">The faction to set the profile to.</param>
         private void SetFaction(CharacterProfileFaction newFaction)
@@ -580,7 +580,7 @@ namespace Content.Client.Lobby.UI
         }
 
         /// <summary>
-        /// DeltaV: Update the <see cref="ProfileFaction"/> control's selected value based on the player's <see cref="Profile"/>.
+        ///     DeltaV - Update the <see cref="ProfileFaction"/> control's selected value based on the player's <see cref="Profile"/>.
         /// </summary>
         private void UpdateFaction()
         {

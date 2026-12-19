@@ -89,7 +89,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     {
         if (_profileEditor != null)
         {
-            // DeltaV - Begin Subtractions (Prototypes Reloaded are handled by AntagsTab and JobsTab)
+            // DeltaV - Begin Changes (Prototypes Reloaded are handled by AntagsTab and JobsTab)
             // if (obj.WasModified<AntagPrototype>())
             // {
             //     _profileEditor.RefreshAntags();
@@ -100,7 +100,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
             // {
             //     _profileEditor.RefreshJobs();
             // }
-            // DeltaV - End Subtractions (Prototypes Reloaded are handled by AntagsTab and JobsTab)
+            // DeltaV - End Changes (Prototypes Reloaded are handled by AntagsTab and JobsTab)
 
             if (obj.WasModified<LoadoutPrototype>() ||
                 obj.WasModified<LoadoutGroupPrototype>() ||

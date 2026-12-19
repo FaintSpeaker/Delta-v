@@ -41,10 +41,10 @@ namespace Content.Server.Database
             HumanoidCharacterProfile defaultProfile,
             CancellationToken cancel);
 
-        // DeltaV - Add Db methods to save Preference Scoped Job Priorities
+        // DeltaV - Add Db methods to save player-wide Job Priorities
         Task SavePreferredJobPrioritiesAsync(NetUserId userId, Dictionary<ProtoId<JobPrototype>, JobPriority> jobPriorities);
 
-        // DeltaV - Add Db methods to save Preference Scoped Antags
+        // DeltaV - Add Db methods to save player-wide Antags
         Task SavePreferredEnabledAntagsAsync(NetUserId userId, IEnumerable<ProtoId<AntagPrototype>> enabledAntags);
 
         Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index);
@@ -528,21 +528,26 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.SaveConstructionFavoritesAsync(userId, constructionFavorites));
         }
 
-        // DeltaV - Begin Additions (Add Db methods to save Preference Scoped Job Priorities)
+        /// <summary>
+        ///     Save player-wide job priorities
+        /// </summary>
         public Task SavePreferredJobPrioritiesAsync(NetUserId userId, Dictionary<ProtoId<JobPrototype>, JobPriority> jobPriorities)
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SavePreferredJobPrioritiesAsync(userId, jobPriorities));
         }
-        // DeltaV - End Additions (Add Db methods to save Preference Scoped Job Priorities)
 
-        // DeltaV - Begin Additions (Add Db methods to save Preference Scoped Antags)
+        /// <summary>
+        ///     Save player-wide enabled antags
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="enabledAntags"></param>
+        /// <returns></returns>
         public Task SavePreferredEnabledAntagsAsync(NetUserId userId, IEnumerable<ProtoId<AntagPrototype>> enabledAntags)
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SavePreferredEnabledAntagsAsync(userId, enabledAntags));
         }
-        // DeltaV - End Additions (Add Db methods to save Preference Scoped Antags)
 
         public Task<Preference?> GetPlayerPreferencesAsync(NetUserId userId, CancellationToken cancel)
         {

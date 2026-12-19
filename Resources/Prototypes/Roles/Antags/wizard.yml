@@ -9,7 +9,7 @@
   id: Wizard
   name: roles-antag-wizard-name
   antagonist: true
-  setPreference: true # Disabled as roundstart gamemode until reworked
+  # setPreference: true # Disabled as roundstart gamemode until reworked
   # DeltaV - Begin Additions - Antagonist Character Profiles
   playerPreference: true
   primaryRole: true
@@ -47,5 +47,5 @@
 #    nameFormat: name-format-wizard
   mindRoles:
   - MindRoleWizard
-  prefRoles: [ Wizard ] # DeltaV - for testing purposes.
+  prefRoles: [ Wizard ] # DeltaV - make roundstart wizard work for testing
 # See wizard_startinggear for wiz start gear options

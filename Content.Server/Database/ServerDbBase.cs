@@ -21,7 +21,6 @@ using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Utility;
 using Content.Server._CD.Records; // CD - Character Records
 using Content.Shared._CD.Records; // CD - Character Records
-using Content.Shared._DV.Preferences; // DeltaV - Add Profile Faction
 using Content.Shared._DV.Tips; // DV - Tips
 using Content.Shared._DV.Traits; // DV - Traits
 
@@ -57,10 +56,10 @@ namespace Content.Server.Database
                     .ThenInclude(h => h.CDProfile)
                     .ThenInclude(cd => cd != null ? cd.CharacterRecordEntries : null)
                 // End CD - Character Records
-                // DeltaV - Begin Additions (Preferences-scoped Job Priorities and Antag Selection)
+                // DeltaV - Begin Additions (player-wide Job Priorities and Antag Selection)
                 .Include(p => p.Jobs)
                 .Include(p => p.Antags)
-                // DeltaV - End Additions (Preferences-scoped Job Priorities and Antag Selection)
+                // DeltaV - End Additions (player-wide Job Priorities and Antag Selection)
                 .Include(p => p.Profiles)
                     .ThenInclude(h => h.Loadouts)
                     .ThenInclude(l => l.Groups)
@@ -213,12 +212,9 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
-        // DeltaV - Begin Additions (Add Db methods to save Preference Scoped Job Priorities)
         /// <summary>
-        ///     Save the specified Job Prototype IDs and priorities as <see cref="DVModel.PlayerJob"/> entities in the user's <see cref="Preference"/> entity.
+        ///     DeltaV - Save the specified Job Prototype IDs and priorities as <see cref="DVModel.PlayerJob"/> entities in the user's <see cref="Preference"/> entity.
         /// </summary>
-        /// <param name="userId"></param>
-        /// <param name="jobPriorities"></param>
         public async Task SavePreferredJobPrioritiesAsync(NetUserId userId, Dictionary<ProtoId<JobPrototype>, JobPriority> jobPriorities)
         {
             await using var db = await GetDb();
@@ -237,14 +233,10 @@ namespace Content.Server.Database
 
             await db.DbContext.SaveChangesAsync();
         }
-        // DeltaV - End Additions (Add Db methods to save Preference Scoped Job Priorities)
 
-        // DeltaV - Begin Additions (Add Db methods to save Preference Scoped Antags)
         /// <summary>
-        ///     Save the specified Antag Prototype IDs as <see cref="DVModel.PlayerAntag"/> entities in the user's <see cref="Preference"/> entity.
+        ///     DeltaV - Save the specified Antag Prototype IDs as <see cref="DVModel.PlayerAntag"/> entities in the user's <see cref="Preference"/> entity.
         /// </summary>
-        /// <param name="userId"></param>
-        /// <param name="antags"></param>
         public async Task SavePreferredEnabledAntagsAsync(NetUserId userId, IEnumerable<ProtoId<AntagPrototype>> antags)
         {
             await using var db = await GetDb();
@@ -261,7 +253,6 @@ namespace Content.Server.Database
 
             await db.DbContext.SaveChangesAsync();
         }
-        // DeltaV - End Additions (Add Db methods to save Preference Scoped Antags)
 
         private static async Task SetSelectedCharacterSlotAsync(NetUserId userId, int newSlot, ServerDbContext db)
         {

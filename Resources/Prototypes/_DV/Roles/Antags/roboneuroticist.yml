@@ -29,7 +29,7 @@
   - type: NpcFactionMember
     factions:
     - Syndicate
-  - type: IdBind # DeltaV - Bind Id
+  - type: IdBind
   mindRoles:
   - MindRoleRoboNeuroticist
 
