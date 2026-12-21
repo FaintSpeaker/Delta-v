@@ -21,6 +21,7 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: SyndicateArmsdealer
+  prefRoles: [ SyndicateArmsdealer ]
   spawnerPrototype: SpawnPointGhostArmsdealer
   pickPlayer: false
   startingGear: SyndicateArmsdealerGear

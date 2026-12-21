@@ -16,6 +16,7 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: Fugitive
+  prefRoles: [ Fugitive ]
   spawnerPrototype: SpawnPointGhostFugitive
   pickPlayer: false
   startingGear: FugitiveGear

@@ -34,6 +34,7 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: HitmanGhost
+  prefRoles: [ Hitman ]
   spawnerPrototype: SpawnPointGhostHitman
   startingGear: HitmanGhostGear
   briefing:

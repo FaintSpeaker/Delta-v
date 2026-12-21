@@ -24,6 +24,7 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: ListeningPost
+  prefRoles: [ ListeningPost ]
   spawnerPrototype: SpawnPointGhostSyndicateListener
   pickPlayer: false
   startingGear: SyndicateListenerGear

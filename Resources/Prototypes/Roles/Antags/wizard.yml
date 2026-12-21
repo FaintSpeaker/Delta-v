@@ -26,6 +26,7 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: Wizard
+  prefRoles: [ Wizard ] # DeltaV - Add prefRoles for antag profile support
   spawnerPrototype: SpawnPointGhostWizard
   startingGear: WizardBlueGear
   roleLoadout:
@@ -47,5 +48,4 @@
 #    nameFormat: name-format-wizard
   mindRoles:
   - MindRoleWizard
-  prefRoles: [ Wizard ] # DeltaV - make roundstart wizard work for testing
 # See wizard_startinggear for wiz start gear options

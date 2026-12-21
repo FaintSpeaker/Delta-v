@@ -94,6 +94,21 @@ public sealed partial class PlayerPreferences
                 yield return profile;
         }
     }
+    /// <summary>
+    ///     Retrieve all <see cref="HumanoidCharacterProfile"/> entries with a preference for a given
+    ///     <see cref="ProtoId{AntagPrototype}"/>
+    /// </summary>
+    /// <param name="antags">A set of desired <see cref="ProtoId{AntagPrototype}"/>.</param>
+    [PublicAPI]
+    public IEnumerable<HumanoidCharacterProfile> GetCharactersForAntags([InstantHandle] IEnumerable<ProtoId<AntagPrototype>> antags)
+    {
+        var antagsArr = antags.ToArray();
+        foreach (var profile in GetEnabledCharacters())
+        {
+            if(profile.AntagPreferences.Overlaps(antagsArr))
+                yield return profile;
+        }
+    }
 
     /// <summary>
     ///     Retrieve all <see cref="HumanoidCharacterProfile"/> entries which have a specified

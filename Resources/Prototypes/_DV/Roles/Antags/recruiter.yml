@@ -18,6 +18,7 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: SyndicateRecruiter
+  prefRoles: [ Recruiter ]
   spawnerPrototype: SpawnPointGhostRecruiter
   pickPlayer: false
   startingGear: SyndicateRecruiterGear

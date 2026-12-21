@@ -18,6 +18,7 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: SpaceNinja
+  prefRoles: [ SpaceNinja ] # DeltaV - Add prefRoles for antag profile support
   spawnerPrototype: SpawnPointGhostSpaceNinja
   pickPlayer: false
   startingGear: SpaceNinjaGear

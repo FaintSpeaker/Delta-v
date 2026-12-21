@@ -1,26 +1,23 @@
 using System.Linq; // DeltaV
 using Content.Server.Antag.Components;
-using Content.Server.Preferences.Managers; // DeltaV -
+using Content.Server.Preferences.Managers; // DeltaV - Antag Profiles
 using Content.Server.Station.Systems; // DeltaV - StationSpawningSystem
 using Content.Shared.Antag; // DeltaV - AntagSpecifierPrototype
 using Content.Shared.Preferences; // DeltaV - Antag Profiles
-using Content.Shared.Roles.Components; // DeltaV -
-using Robust.Shared.Map; // DeltaV -
-using Robust.Shared.Player; // DeltaV -
-using Robust.Shared.Prototypes; // DeltaV -
-using Robust.Shared.Random; // DeltaV - 
+using Robust.Shared.Map; // DeltaV - Antag Profiles
+using Robust.Shared.Player; // DeltaV - Antag Profiles
+using Robust.Shared.Random; // DeltaV - Antag Profiles
 
 namespace Content.Server.Antag;
 
 /// <summary>
 /// Spawns an entity when creating an antag for <see cref="AntagSpawnerComponent"/>.
 /// </summary>
-public sealed class AntagSpawnerSystem : EntitySystem
+public sealed partial class AntagSpawnerSystem : EntitySystem
 {
     // DeltaV - Begin Changes - dependencies for spawning profiles
     [Dependency] private IMapManager _mapManager = default!;
     [Dependency] private IServerPreferencesManager _prefs = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private StationSpawningSystem _spawning = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -58,37 +55,21 @@ public sealed class AntagSpawnerSystem : EntitySystem
     /// </summary>
     public HumanoidCharacterProfile? GetAnyAntagProfile(ICommonSession? session, AntagSpecifierPrototype antagSpec)
     {
-        if (antagSpec.MindRoles is not { } mindRoles)
-            return null; // No mind roles, so we can't get the antag prototype.
-
         if (session is null || _prefs.GetPreferencesOrNull(session.UserId) is not { } prefs)
             return null;
 
-        foreach (var mindRoleId in mindRoles)
+        var profiles = prefs.GetCharactersForAntags(antagSpec.PrefRoles).ToArray();
+
+        switch (profiles)
         {
-            if (!_proto.Resolve(mindRoleId, out var role))
-                continue;
+            case { Length: 0 }: // No profiles.
+                break;
 
-            if (!role.TryGetComponent<MindRoleComponent>(out var mindRole, Factory))
-                continue;
+            case { Length: 1 }: // Skip the random call if we only have one option
+                return profiles[0];
 
-            if (mindRole.AntagPrototype is not {} antagProtoId)
-                continue; // skip mind roles without an antag prototype
-
-            var profiles = prefs.GetCharactersForAntag(antagProtoId).ToArray();
-
-            switch (profiles)
-            {
-                case null:
-                case { Length: 0 }: // No profiles.
-                    continue;
-
-                case { Length: 1 }: // Skip the random call if we only have one option
-                    return profiles[0];
-
-                default:
-                    return _random.Pick(profiles);
-            }
+            default:
+                return _random.Pick(profiles);
         }
 
         return null;

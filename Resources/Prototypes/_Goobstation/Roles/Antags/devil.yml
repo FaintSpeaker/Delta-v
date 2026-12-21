@@ -25,6 +25,7 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: Devil
+  prefRoles: [ Devil ]
   mindRoles:
   - DevilMindRole
   startingGear: DevilStartingGear

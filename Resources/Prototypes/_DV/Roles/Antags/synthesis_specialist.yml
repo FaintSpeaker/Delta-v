@@ -18,6 +18,7 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: SynthesisSpecialist
+  prefRoles: [ SynthesisSpecialist ]
   spawnerPrototype: SpawnPointGhostSynthesis
   pickPlayer: false
   startingGear: SyndicateSynthesisGear

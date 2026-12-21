@@ -18,6 +18,7 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: RoboNeuroticist
+  prefRoles: [ RoboNeuroticist ]
   spawnerPrototype: SpawnPointGhostRoboNeuroticist
   pickPlayer: false
   startingGear: RoboNeuroticistGear
